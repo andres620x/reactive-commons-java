@@ -1,0 +1,17 @@
+ext {
+    artifactId = 'async-pulsar'
+    artifactDescription = 'Async Pulsar'
+}
+
+def pulsarReactiveVersion = '0.7.0'
+
+dependencies {
+    api project(':async-commons-api')
+    api project(':domain-events-api')
+    api project(':async-commons')
+    api project(':cloudevents-json-jackson')
+
+    implementation enforcedPlatform("org.apache.pulsar:pulsar-client-reactive-bom:$pulsarReactiveVersion")
+    implementation 'org.apache.pulsar:pulsar-client-reactive-adapter'
+    implementation 'io.cloudevents:cloudevents-core:4.0.1'
+}

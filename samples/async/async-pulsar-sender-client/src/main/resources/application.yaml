@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: sender-eda
+server:
+  port: 4011
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus

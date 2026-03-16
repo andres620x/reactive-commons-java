@@ -157,7 +157,7 @@ public abstract class GenericMessageListener {
 
     private void onTerminate() {
         messageFlux
-                .doOnTerminate(this::onTerminate)
+                .repeatWhen(repeatSignal -> repeatSignal.delayElements(Duration.ofSeconds(1)))
                 .subscribe(new LoggerSubscriber<>(getClass().getName()));
     }
 
@@ -261,5 +261,4 @@ public abstract class GenericMessageListener {
 
     protected abstract String getKind();
 }
-
 
