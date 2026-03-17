@@ -26,7 +26,7 @@ public class PulsarDiscardProvider implements DiscardProvider {
 
     private DiscardNotifier buildDiscardNotifier(boolean ignored) {
         TopologyCreator creator = PulsarSetupUtils.createTopologyCreator(props, customizations);
-        ReactiveMessageSender sender = PulsarSetupUtils.createMessageSender(converter, creator);
+        ReactiveMessageSender sender = PulsarSetupUtils.createMessageSender(props, converter, creator);
         return PulsarSetupUtils.createDiscardNotifier(converter, sender);
     }
 }

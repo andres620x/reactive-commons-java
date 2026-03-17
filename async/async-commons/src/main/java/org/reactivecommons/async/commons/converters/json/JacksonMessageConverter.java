@@ -24,21 +24,21 @@ public abstract class JacksonMessageConverter implements MessageConverter {
     @Override
     public <T> AsyncQuery<T> readAsyncQuery(Message message, Class<T> bodyClass) {
         final AsyncQueryJson asyncQueryJson = readValue(message, AsyncQueryJson.class);
-        final T value = objectMapper.treeToValue(asyncQueryJson.getQueryData(), bodyClass);
+        final T value = objectMapper.convertValue(asyncQueryJson.getQueryData(), bodyClass);
         return new AsyncQuery<>(asyncQueryJson.getResource(), value);
     }
 
     @Override
     public <T> DomainEvent<T> readDomainEvent(Message message, Class<T> bodyClass) {
         final DomainEventJson domainEventJson = readValue(message, DomainEventJson.class);
-        final T value = objectMapper.treeToValue(domainEventJson.getData(), bodyClass);
+        final T value = objectMapper.convertValue(domainEventJson.getData(), bodyClass);
         return new DomainEvent<>(domainEventJson.getName(), domainEventJson.getEventId(), value);
     }
 
     @Override
     public <T> Command<T> readCommand(Message message, Class<T> bodyClass) {
         final CommandJson commandJson = readValue(message, CommandJson.class);
-        final T value = objectMapper.treeToValue(commandJson.getData(), bodyClass);
+        final T value = objectMapper.convertValue(commandJson.getData(), bodyClass);
         return new Command<>(commandJson.getName(), commandJson.getCommandId(), value);
     }
 

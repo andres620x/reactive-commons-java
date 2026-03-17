@@ -42,8 +42,8 @@ public class PulsarBrokerProviderFactory implements BrokerProviderFactory<AsyncP
     public BrokerProvider<AsyncPulsarProps> getProvider(String domain, AsyncPulsarProps props,
                                                         DiscardProvider discardProvider) {
         TopologyCreator creator = PulsarSetupUtils.createTopologyCreator(props, customizations);
-        ReactiveMessageSender sender = PulsarSetupUtils.createMessageSender(converter, creator);
-        ReactiveMessageListener listener = PulsarSetupUtils.createMessageListener();
+        ReactiveMessageSender sender = PulsarSetupUtils.createMessageSender(props, converter, creator);
+        ReactiveMessageListener listener = PulsarSetupUtils.createMessageListener(props);
         PulsarReactiveHealthIndicator healthIndicator = new PulsarReactiveHealthIndicator(domain, props);
         DiscardNotifier discardNotifier;
         if (props.isUseDiscardNotifierPerDomain()) {
